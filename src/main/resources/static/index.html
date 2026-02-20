@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linkforge | URL Shortener</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="bg-orb bg-orb-a"></div>
+<div class="bg-orb bg-orb-b"></div>
+<div class="grid-mask"></div>
+
+<main class="layout">
+  <header class="hero card reveal">
+    <p class="eyebrow">URL Shortener Control Surface</p>
+    <h1>Ship short links without touching Postman.</h1>
+    <p class="subtle">
+      Create links, copy short URLs, and query aggregate stats directly from this page.
+    </p>
+  </header>
+
+  <section class="card reveal delay-1">
+    <h2>Create Link</h2>
+    <form id="create-form" class="stack">
+      <label for="apiKey">API Key</label>
+      <input id="apiKey" name="apiKey" type="text" value="dev-api-key" required>
+
+      <label for="longUrl">Long URL</label>
+      <input id="longUrl" name="longUrl" type="url" placeholder="https://www.google.com" required>
+
+      <div class="inline-grid">
+        <div>
+          <label for="customAlias">Custom Alias (optional)</label>
+          <input id="customAlias" name="customAlias" type="text" maxlength="32" placeholder="my-campaign-2026">
+        </div>
+        <div>
+          <label for="redirectStatus">Redirect Status</label>
+          <select id="redirectStatus" name="redirectStatus">
+            <option value="302" selected>302 Found</option>
+            <option value="301">301 Moved Permanently</option>
+            <option value="307">307 Temporary Redirect</option>
+            <option value="308">308 Permanent Redirect</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="inline-grid">
+        <div>
+          <label for="expiresAt">Expires At (optional)</label>
+          <input id="expiresAt" name="expiresAt" type="datetime-local">
+        </div>
+        <div>
+          <label for="idempotencyKey">Idempotency-Key (optional)</label>
+          <input id="idempotencyKey" name="idempotencyKey" type="text" placeholder="uuid-or-random-key">
+        </div>
+      </div>
+
+      <button type="submit" id="createBtn">Create Short Link</button>
+    </form>
+    <div id="create-message" class="message" aria-live="polite"></div>
+    <div id="create-result" class="result hidden"></div>
+  </section>
+
+  <section class="card reveal delay-2">
+    <h2>Lookup Stats</h2>
+    <form id="stats-form" class="stack">
+      <div class="inline-grid">
+        <div>
+          <label for="statsApiKey">API Key</label>
+          <input id="statsApiKey" name="statsApiKey" type="text" value="dev-api-key" required>
+        </div>
+        <div>
+          <label for="statsCode">Code</label>
+          <input id="statsCode" name="statsCode" type="text" placeholder="abc123" required>
+        </div>
+      </div>
+      <button type="submit" id="statsBtn">Fetch Stats</button>
+    </form>
+    <div id="stats-message" class="message" aria-live="polite"></div>
+    <div id="stats-result" class="result hidden"></div>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
