@@ -1,0 +1,49 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: ${SHORTENER_DB_URL:jdbc:postgresql://localhost:5432/shortener}
+    username: ${SHORTENER_DB_USERNAME:postgres}
+    password: ${SHORTENER_DB_PASSWORD:lolbhai2119}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: ${SHORTENER_REDIS_HOST:localhost}
+      port: ${SHORTENER_REDIS_PORT:6379}
+      repositories:
+        enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+
+shortener:
+  base-url: http://localhost:8080
+  cache-ttl: 10m
+  rate-window: 1m
+  create-rate-limit: 30
+  redirect-rate-limit: 300
+  analytics-flush-interval: 30s
+  analytics-flush-interval-ms: 30000
+  cleanup-cron: "0 0 * * * *"
+  api-keys:
+    - dev-api-key
+  reserved-aliases:
+    - api
+    - actuator
+    - health
+    - metrics
+    - prometheus
+    - favicon.ico
